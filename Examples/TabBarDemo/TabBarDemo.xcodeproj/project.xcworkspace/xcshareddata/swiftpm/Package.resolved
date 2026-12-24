@@ -1,13 +1,13 @@
 {
-  "originHash" : "2874022210cbe092198f243d8c235e12dce5398518c4ededdc92e7332f6ac346",
+  "originHash" : "20d4a227211be951798ef7410ab4298cd734d5d9d6f59dcc833093d4f6b2d91d",
   "pins" : [
     {
       "identity" : "abibridge",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lynnswap/ABIBridge",
       "state" : {
-        "revision" : "3095a007a34804a269a4265b738a43ca0bb67642",
-        "version" : "0.21.0"
+        "revision" : "60acb0c649a2b9c01f0dc9ecf9459daee65ef4a0",
+        "version" : "0.22.0"
       }
     },
     {
