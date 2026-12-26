@@ -7,7 +7,7 @@
 - Required local validation: run package tests on the latest available runtime of each supported major version: iOS 18.x (18.4 or later), 26.x, and 27.x.
 - CI tests the newest available runtime in each supported iOS major version on the selected image. The supported ranges are iOS 18.4 or later in 18.x, 26.1 or later in 26.x, and 27.x.
 - CI runs Xcode 27.3 in the disposable public VM. Select `github-image` in **Run workflow** to use the latest Xcode 27 on the GitHub-hosted image and test its installed runtimes. The package and ABIBridge require Swift 6.4 or later.
-- Each CI test job creates an iPhone supported by its runtime and deletes that Simulator afterward.
+- CI builds arm64 Simulator test products once, then runs every selected runtime sequentially in one job. Each runtime gets a compatible iPhone, its own result bundle, and cleanup. A runtime failure does not stop the remaining runtimes. Each runtime retains a 20-minute setup/test budget, with separate cleanup time. Failure diagnostics are kept for seven days.
 - Local example commands, after replacing `OS=<version>` with your latest available major runtime:
   - `xcodebuild test -workspace TabBarMenu.xcworkspace -scheme TabBarMenuHostedTests -destination 'platform=iOS Simulator,name=iPhone 16,OS=18.x' -enableCodeCoverage NO -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1`
   - `xcodebuild test -workspace TabBarMenu.xcworkspace -scheme TabBarMenuHostedTests -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.x' -enableCodeCoverage NO -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1`
