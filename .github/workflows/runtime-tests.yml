@@ -59,8 +59,6 @@ jobs:
           RUNTIME_MATRIX: ${{ steps.runtimes.outputs.matrix }}
         run: |
           python3 .github/scripts/ios-runtime-matrix.py run \
-            --workspace TabBarMenu.xcworkspace \
-            --scheme TabBarMenuHostedTests \
             --derived-data "$RUNNER_TEMP/DerivedData" \
             --artifacts "$RUNNER_TEMP/RuntimeTests"
       - name: Test CI scripts
