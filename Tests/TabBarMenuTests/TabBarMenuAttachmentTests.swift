@@ -309,7 +309,7 @@ func menuDelegateSupportsSelfAssignment() async {
 
 @Test("menuDelegate refreshes long-press gestures when tabs change")
 @MainActor
-func menuDelegateRefreshesLongPressGesturesWhenTabsChange() async {
+func menuDelegateRefreshesLongPressGesturesWhenTabsChange() {
     let context = makeTabBarTestContext(tabCount: 2)
     let delegate = TestMenuDelegate()
 
@@ -329,7 +329,6 @@ func menuDelegateRefreshesLongPressGesturesWhenTabsChange() async {
     context.controller.tabs = updatedTabs
     context.controller.view.setNeedsLayout()
     context.host.window.layoutIfNeeded()
-    await Task.yield()
 
     let updatedIndices = menuRecognizerIndices(in: context.controller.tabBar)
     let buttonViews = tabBarButtonViews(in: context.controller.tabBar)
@@ -344,7 +343,7 @@ func menuDelegateRefreshesLongPressGesturesWhenTabsChange() async {
 
 @Test("menuDelegate refreshes long-press gestures when viewControllers change")
 @MainActor
-func menuDelegateRefreshesLongPressGesturesWhenViewControllersChange() async {
+func menuDelegateRefreshesLongPressGesturesWhenViewControllersChange() {
     let controller = makeTestTabBarController()
     controller.setViewControllers(makeViewControllers(count: 2), animated: false)
     let host = WindowHost(rootViewController: controller)
@@ -356,7 +355,6 @@ func menuDelegateRefreshesLongPressGesturesWhenViewControllersChange() async {
     controller.setViewControllers(makeViewControllers(count: 4), animated: false)
     controller.view.setNeedsLayout()
     host.window.layoutIfNeeded()
-    await Task.yield()
 
     let updatedIndices = menuRecognizerIndices(in: controller.tabBar)
     let buttonViews = tabBarButtonViews(in: controller.tabBar)
@@ -401,7 +399,7 @@ func menuDelegateDoesNotDuplicateLongPressGestures() async {
 
 @Test("repeated layout passes do not duplicate long-press gestures")
 @MainActor
-func repeatedLayoutPassesDoNotDuplicateLongPressGestures() async {
+func repeatedLayoutPassesDoNotDuplicateLongPressGestures() {
     let context = makeTabBarTestContext(tabCount: 3)
     let delegate = TestMenuDelegate()
 
@@ -414,7 +412,6 @@ func repeatedLayoutPassesDoNotDuplicateLongPressGestures() async {
     context.host.window.layoutIfNeeded()
     context.controller.view.setNeedsLayout()
     context.host.window.layoutIfNeeded()
-    await Task.yield()
 
     let updatedRecognizers = menuLongPressRecognizers(in: context.controller.tabBar)
     let updatedIdentityCount = menuRecognizerIdentityCount(in: context.controller.tabBar)
